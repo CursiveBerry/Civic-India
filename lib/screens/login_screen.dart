@@ -1,5 +1,7 @@
+import 'package:civic_indian/blocs/auth/auth_bloc.dart';
 import 'package:civic_indian/widgets/app_color.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -55,7 +57,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 SizedBox(height: 16),
 
                 // Email slot
-
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -69,6 +70,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       height: 48,
                       width: screenWidth * .8,
                       child: TextFormField(
+                        controller: emailEditingController,
                         decoration: InputDecoration(
                           contentPadding: EdgeInsets.all(5),
                           border: OutlineInputBorder(
@@ -106,6 +108,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       height: 48,
                       width: screenWidth * .8,
                       child: TextFormField(
+                        controller: passwordEditingController,
                         obscureText: isPasswordInvisible,
                         decoration: InputDecoration(
                           contentPadding: EdgeInsets.all(5),
@@ -152,9 +155,15 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
                 SizedBox(height: 32),
+
                 ElevatedButton(
                   onPressed: () {
-                    print('login');
+                    context.read<AuthBloc>().add(
+                      AuthLoginPressed(
+                        email: emailEditingController.text.trim(),
+                        password: passwordEditingController.text.trim(),
+                      ),
+                    );
                   },
                   style: ButtonStyle(
                     padding: WidgetStatePropertyAll(EdgeInsets.all(8)),

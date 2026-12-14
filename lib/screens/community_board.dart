@@ -17,72 +17,72 @@ class _CommunityBoardState extends State<CommunityBoard> {
   List<Widget> listTab = [BoardScreen(), MapScreen(), MyReportScreen(), ProfileScreen()];
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: kBackground,
-        appBar: AppBar(
-          leading: Padding(
+    return Scaffold(
+      backgroundColor: kBackground,
+      appBar: AppBar(
+        leading: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Container(
+            height: 4,
+            width: 4,
+            decoration: BoxDecoration(
+              border: BoxBorder.all(color: kPrimarySoft),
+              borderRadius: BorderRadius.circular(8),
+              color: kPrimary,
+            ),
+          ),
+        ),
+        title: Text(
+          'Civic India',
+          style: Theme.of(context).textTheme.bodyLarge!.copyWith(fontSize: 24),
+        ),
+        actions: [
+          Padding(
             padding: const EdgeInsets.all(8.0),
             child: Container(
-              height: 4,
-              width: 4,
               decoration: BoxDecoration(
-                border: BoxBorder.all(color: kPrimarySoft),
-                borderRadius: BorderRadius.circular(8),
-                color: kPrimary,
+                border: Border.all(color: kBorder, width: .8),
+                borderRadius: BorderRadius.circular(40),
+              ),
+              child: IconButton(
+                onPressed: () {},
+                icon: Icon(Icons.notifications_none_outlined, color: kPrimary),
               ),
             ),
           ),
-          title: Text(
-            'Civic India',
-            style: Theme.of(context).textTheme.bodyLarge!.copyWith(fontSize: 24),
-          ),
-          actions: [
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Container(
-                decoration: BoxDecoration(
-                  border: Border.all(color: kBorder, width: .8),
-                  borderRadius: BorderRadius.circular(40),
-                ),
-                child: IconButton(
-                  onPressed: () {},
-                  icon: Icon(Icons.notifications_none_outlined, color: kPrimary),
-                ),
-              ),
-            ),
-          ],
-        ),
-      
-        body: IndexedStack(
+        ],
+      ),
+    
+      body: SafeArea(
+        child: IndexedStack(
           index: selectedTab,
           children: listTab,
         ),
-      
-        bottomNavigationBar: BottomNavigationBar(
-          items: [
-            BottomNavigationBarItem(icon: Icon(Icons.home_outlined,), label: 'Board'),
-            BottomNavigationBarItem(icon: Icon(Icons.map_sharp), label: 'Map'),
-            BottomNavigationBarItem(icon: Icon(Icons.menu_rounded), label: 'My Report'),
-            BottomNavigationBarItem(icon: Icon(Icons.person_outline_outlined), label: 'Profile')
-          ],
-          selectedItemColor: kPrimary,
-          selectedFontSize: 8,
-          selectedLabelStyle: TextStyle(fontWeight: FontWeight(800)),
-          showSelectedLabels: true,
-          selectedIconTheme: IconThemeData(size: 28),
-          unselectedItemColor: kTextMuted,
-          unselectedFontSize: 8,
-          showUnselectedLabels: true,
-          unselectedIconTheme: IconThemeData(size: 24),
-          onTap: (value) {
-            selectedTab = value;
-            setState(() {
-              
-            });
-          },
-          currentIndex: selectedTab,
-        ),
+      ),
+    
+      bottomNavigationBar: BottomNavigationBar(
+        items: [
+          BottomNavigationBarItem(icon: Icon(Icons.home_outlined,), label: 'Board'),
+          BottomNavigationBarItem(icon: Icon(Icons.map_sharp), label: 'Map'),
+          BottomNavigationBarItem(icon: Icon(Icons.menu_rounded), label: 'My Report'),
+          BottomNavigationBarItem(icon: Icon(Icons.person_outline_outlined), label: 'Profile')
+        ],
+        selectedItemColor: kPrimary,
+        selectedFontSize: 8,
+        selectedLabelStyle: TextStyle(fontWeight: FontWeight(800)),
+        showSelectedLabels: true,
+        selectedIconTheme: IconThemeData(size: 28),
+        unselectedItemColor: kTextMuted,
+        unselectedFontSize: 8,
+        showUnselectedLabels: true,
+        unselectedIconTheme: IconThemeData(size: 24),
+        onTap: (value) {
+          selectedTab = value;
+          setState(() {
+            
+          });
+        },
+        currentIndex: selectedTab,
       ),
     );
   }

@@ -15,50 +15,52 @@ class _BoardScreenState extends State<BoardScreen> {
     double screenWidth = MediaQuery.widthOf(context);
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body: Padding(
-        padding: EdgeInsetsGeometry.all(8),
-        child: Center(
-          child: Column(
-            children: [
-              Container(
-                height: 224,
-                width: screenWidth * .9,
-                decoration: BoxDecoration(
-                  border: BoxBorder.all(color: kBorder, width: 1.6),
-                  borderRadius: BorderRadius.circular(16),
-                  color: kBackground,
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsetsGeometry.all(8),
+          child: Center(
+            child: Column(
+              children: [
+                Container(
+                  height: 224,
+                  width: screenWidth * .9,
+                  decoration: BoxDecoration(
+                    border: BoxBorder.all(color: kBorder, width: 1.6),
+                    borderRadius: BorderRadius.circular(16),
+                    color: kBackground,
+                  ),
+                  padding: EdgeInsets.all(8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        'Community Board',
+                        style: Theme.of(context).textTheme.bodyLarge,
+                      ),
+                      Text(
+                        'Reports from your area, with live response status.',
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                      Spacer(),
+                      Row(
+                        children: [
+                          buildStatusCard('TOTAL', 3, kText, screenWidth),
+                          Spacer(),
+                          buildStatusCard(
+                            'HIGH PRIORITY',
+                            2,
+                            kAccent,
+                            screenWidth,
+                          ),
+                          Spacer(),
+                          buildStatusCard('RESOLVED', 1, kSuccess, screenWidth),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-                padding: EdgeInsets.all(8),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      'Community Board',
-                      style: Theme.of(context).textTheme.bodyLarge,
-                    ),
-                    Text(
-                      'Reports from your area, with live response status.',
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
-                    Spacer(),
-                    Row(
-                      children: [
-                        buildStatusCard('TOTAL', 3, kText, screenWidth),
-                        Spacer(),
-                        buildStatusCard(
-                          'HIGH PRIORITY',
-                          2,
-                          kAccent,
-                          screenWidth,
-                        ),
-                        Spacer(),
-                        buildStatusCard('RESOLVED', 1, kSuccess, screenWidth),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -91,7 +93,7 @@ class _BoardScreenState extends State<BoardScreen> {
     double screenWidth,
   ) {
     return Container(
-      height: 80,
+      height: 88,
       width: screenWidth * .27,
       decoration: BoxDecoration(
         border: Border.all(color: kBorder),

@@ -17,19 +17,19 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
   final TextEditingController observationEditingController = TextEditingController();
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: kBackground,
-        appBar: AppBar(
-          leading: IconButton(
-            onPressed: () {
-              Navigator.pop(context);
-            },
-            icon: Icon(Icons.arrow_back_ios_new),
-          ),
-          backgroundColor: kBackground,
+    return Scaffold(
+      backgroundColor: kBackground,
+      appBar: AppBar(
+        leading: IconButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          icon: Icon(Icons.arrow_back_ios_new),
         ),
-        body: SingleChildScrollView(
+        backgroundColor: kBackground,
+      ),
+      body: SafeArea(
+        child: SingleChildScrollView(
           child: Padding(
             padding: EdgeInsetsGeometry.all(16),
             child: Column(
@@ -125,7 +125,7 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-
+            
                 //Location
                 SizedBox(
                   child: Column(
@@ -171,7 +171,7 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-
+            
                 //Observation
                 SizedBox(
                   child: Column(
