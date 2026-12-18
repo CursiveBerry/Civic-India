@@ -20,6 +20,7 @@ class _CommunityBoardState extends State<CommunityBoard> {
     return Scaffold(
       backgroundColor: kBackground,
       appBar: AppBar(
+        backgroundColor: kBackground,
         leading: Padding(
           padding: const EdgeInsets.all(8.0),
           child: Container(

@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "231332229788",
+    "project_id": "civicindia-rishi",
+    "storage_bucket": "civicindia-rishi.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:231332229788:android:c627a560351a4fd00cf359",
+        "android_client_info": {
+          "package_name": "com.example.civic_india"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD3CBaYT2r1y9VkF2hppuaC1crsU67V1iw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:231332229788:android:8aa04443255d94cc0cf359",
+        "android_client_info": {
+          "package_name": "com.example.civic_indian"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD3CBaYT2r1y9VkF2hppuaC1crsU67V1iw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
